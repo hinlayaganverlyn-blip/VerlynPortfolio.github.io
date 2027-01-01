@@ -6,11 +6,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" href="assets/css/main.css">
-    <noscript>
-        <link rel="stylesheet" href="assets/css/noscript.css">
-    </noscript>
-
     <style>
         :root {
             --navy: #142b45;
@@ -24,20 +19,26 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
         }
 
         body {
-            background: var(--light);
-            color: var(--text);
-            font-family: Arial, sans-serif;
-            margin: 0;
+            background: var(--navy);
+            color: var(--light);
         }
 
         #wrapper {
-            background: var(--light);
+            width: 100%;
+            max-width: none;
             min-height: 100vh;
+            margin: 0;
+            padding: 0;
         }
 
         /* NAVIGATION */
@@ -48,6 +49,7 @@
             top: 0;
             z-index: 1000;
             width: 100%;
+            margin: 0;
         }
 
         #nav .links {
@@ -62,11 +64,12 @@
 
         #nav .links li {
             margin: 0;
+            padding: 0;
         }
 
         #nav .links li a {
             display: block;
-            color: white !important;
+            color: white;
             font-size: 0.75rem;
             font-weight: bold;
             letter-spacing: 1px;
@@ -77,39 +80,42 @@
 
         #nav .links li a:hover,
         #nav .links li a.active {
-            color: var(--cyan) !important;
+            color: var(--cyan);
             border-bottom-color: var(--cyan);
         }
 
-        /* MAIN SECTION DISPLAY */
+        /* MAIN SECTIONS */
 
         #main {
-            background: var(--navy);
             width: 100%;
+            max-width: none;
             min-height: calc(100vh - 55px);
             margin: 0;
             padding: 0;
+            background: var(--navy);
         }
 
         #main > article {
-            display: none !important;
+            display: none;
             width: 100%;
+            max-width: none;
             min-height: calc(100vh - 55px);
-            margin: 0 !important;
+            margin: 0;
             padding: 65px 8%;
-            background: var(--navy) !important;
-            color: var(--light) !important;
+            background: var(--navy);
+            color: var(--light);
+            box-sizing: border-box;
         }
 
         #main > article.active-section {
-            display: block !important;
+            display: block;
         }
 
         .section-heading {
-            color: var(--cyan) !important;
+            color: var(--cyan);
             font-size: 2.5rem;
             text-align: center;
-            margin-bottom: 35px;
+            margin: 0 0 35px;
         }
 
         .intro-text {
@@ -118,7 +124,7 @@
             line-height: 1.9;
             font-size: 1rem;
             text-align: center;
-            color: var(--light) !important;
+            color: var(--light);
         }
 
         .intro-text p {
@@ -131,10 +137,10 @@
         .skills-grid,
         .project-grid {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 22px;
             margin-top: 35px;
+            width: 100%;
         }
 
         .info-card {
@@ -152,13 +158,13 @@
         }
 
         .info-card h3 {
-            color: var(--navy) !important;
+            color: var(--navy);
             font-size: 1.1rem;
             margin-bottom: 10px;
         }
 
         .info-card p {
-            color: var(--text) !important;
+            color: var(--text);
             line-height: 1.7;
             margin-bottom: 0;
         }
@@ -177,13 +183,13 @@
         }
 
         .education-item h3 {
-            color: var(--cyan) !important;
+            color: var(--cyan);
             font-size: 1.3rem;
         }
 
         .education-item p,
         .education-item strong {
-            color: var(--light) !important;
+            color: var(--light);
             line-height: 1.8;
         }
 
@@ -198,7 +204,7 @@
             display: flex;
             justify-content: space-between;
             font-weight: bold;
-            color: var(--light) !important;
+            color: var(--navy);
         }
 
         progress {
@@ -217,9 +223,11 @@
             padding: 22px;
             text-align: left;
             box-shadow: 0 5px 18px rgba(0,0,0,.1);
+            min-width: 0;
         }
 
         .project-card img {
+            display: block;
             width: 100%;
             height: 220px;
             object-fit: contain;
@@ -229,19 +237,19 @@
         }
 
         .project-card h3 {
-            color: var(--navy) !important;
+            color: var(--navy);
             font-size: 1.2rem;
         }
 
         .project-card p,
         .project-card li {
-            color: var(--text) !important;
+            color: var(--text);
             font-size: .92rem;
             line-height: 1.7;
         }
 
         .project-card h4 {
-            color: var(--blue) !important;
+            color: var(--blue);
             margin-top: 20px;
         }
 
@@ -254,6 +262,7 @@
         }
 
         .certificate-image {
+            display: block;
             width: 100%;
             max-width: 650px;
             border-radius: 12px;
@@ -262,11 +271,11 @@
         }
 
         .certificate-container h3 {
-            color: var(--cyan) !important;
+            color: var(--cyan);
         }
 
         .certificate-container p {
-            color: var(--light) !important;
+            color: var(--light);
             line-height: 1.8;
         }
 
@@ -281,18 +290,27 @@
         }
 
         .contact-card p {
-            color: var(--navy) !important;
+            color: var(--navy);
             line-height: 1.8;
         }
 
         .contact-card a {
-            color: var(--blue) !important;
+            color: var(--blue);
             font-weight: bold;
             text-decoration: none;
         }
 
         .contact-card a:hover {
             text-decoration: underline;
+        }
+
+        /* FULL SCREEN WIDTH */
+
+        #nav,
+        #main,
+        #wrapper {
+            width: 100% !important;
+            max-width: none !important;
         }
 
         /* MOBILE */
@@ -321,33 +339,10 @@
                 height: auto;
             }
         }
-        
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow-x: hidden;
-}
-
-#main {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-}
-
-#main > article {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    box-sizing: border-box;
-}
-
     </style>
 </head>
 
-<body class="is-preload">
+<body>
 
 <div id="wrapper">
 
@@ -459,9 +454,7 @@ body {
 
                 <div class="education-item">
                     <h3>Bachelor of Science in Information Systems</h3>
-                    <p>
-                        <strong>Davao del Norte State College</strong>
-                    </p>
+                    <p><strong>Davao del Norte State College</strong></p>
                     <p>2025 – Present</p>
                     <p>
                         Currently pursuing studies in Information Systems,
@@ -471,9 +464,7 @@ body {
 
                 <div class="education-item">
                     <h3>Senior High School – ABM Strand</h3>
-                    <p>
-                        <strong>Carmen National High School</strong>
-                    </p>
+                    <p><strong>Carmen National High School</strong></p>
                     <p>2023 – 2025</p>
                     <p>
                         Completed the Accountancy, Business, and
@@ -534,7 +525,6 @@ body {
 
                 <div class="info-card">
                     <h3>Soft Skills</h3>
-
                     <p>Communication</p>
                     <p>Adaptability</p>
                     <p>Teamwork</p>
@@ -556,10 +546,8 @@ body {
             <div class="project-grid">
 
                 <div class="project-card">
-                    <img
-                        src="images/IMS-Prototype.png"
-                        alt="Café Michii Information System Prototype"
-                    >
+                    <img src="images/IMS-Prototype.png"
+                         alt="Café Michii Information System Prototype">
 
                     <h3>Information System Development Plan for Café Michii</h3>
 
@@ -584,10 +572,8 @@ body {
                 </div>
 
                 <div class="project-card">
-                    <img
-                        src="images/Booking-Management.png"
-                        alt="Casa La Perla Davao Booking Management System"
-                    >
+                    <img src="images/Booking-Management.png"
+                         alt="Casa La Perla Davao Booking Management System">
 
                     <h3>Booking Management System for Casa La Perla Davao</h3>
 
@@ -622,11 +608,9 @@ body {
 
             <div class="certificate-container">
 
-                <img
-                    src="images/Certificate.jpeg"
-                    alt="Best Original Story Award Certificate"
-                    class="certificate-image"
-                >
+                <img src="images/Certificate.jpeg"
+                     alt="Best Original Story Award Certificate"
+                     class="certificate-image">
 
                 <h3>Best Original Story Award</h3>
 
@@ -726,10 +710,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         });
 
-        window.scrollTo({
-            top: 0,
-            behavior: 'instant'
-        });
+        window.scrollTo(0, 0);
     }
 
     navLinks.forEach(link => {

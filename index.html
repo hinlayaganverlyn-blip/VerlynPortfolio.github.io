@@ -1,290 +1,502 @@
+```html
 <!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
+<html lang="en">
+<head>
     <title>Verlyn T. Hinlayagan | BSIS Portfolio</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="assets/css/main.css" />
-<noscript>
-    <link rel="stylesheet" href="assets/css/noscript.css" />
-</noscript>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
 
     <style>
+        :root {
+            --navy: #142b45;
+            --blue: #3979b9;
+            --light: #f4f7fb;
+            --text: #405064;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        #wrapper { background: var(--light); }
+
+        #intro {
+            background: linear-gradient(135deg, #142b45, #315f8b);
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        #intro h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            color: white;
+            text-transform: none;
+            letter-spacing: -2px;
+        }
+
+        #intro p {
+            color: #e0ebf7;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        #intro .button {
+            background: white;
+            color: var(--navy) !important;
+            border-radius: 30px;
+            border: none;
+            padding: 0 30px;
+        }
+
+        #header .logo {
+            background: var(--navy);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.3rem;
+        }
+
+        #nav {
+            background: var(--navy);
+        }
+
+        #nav .links li a {
+            font-size: 0.75rem;
+        }
+
+        #main {
+            background: white;
+        }
+
+        .post.featured {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .intro-text {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        .learning-grid,
+        .skills-grid,
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: var(--light);
+            border: 1px solid #e5ebf2;
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(20,43,69,.09);
+        }
+
+        .info-card img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .info-card h3 {
+            color: var(--navy);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .education-item {
+            border-left: 3px solid var(--blue);
+            padding: 5px 0 15px 22px;
+            margin: 25px 0;
+        }
+
+        .education-item h3 { color: var(--navy); }
+
+        .skill {
+            margin: 18px 0;
+            text-align: left;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
         progress {
             width: 100%;
-            height: 20px;
+            height: 12px;
+            accent-color: var(--blue);
+            margin-top: 8px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #e5ebf2;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: left;
+            box-shadow: 0 5px 18px rgba(20,43,69,.05);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            color: var(--navy);
+            font-size: 1.2rem;
+        }
+
+        .project-card p,
+        .project-card li {
+            font-size: .92rem;
+            line-height: 1.7;
+        }
+
+        .project-card h4 {
+            color: var(--blue);
+            margin-top: 20px;
+        }
+
+        .certificate-image {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(20,43,69,.12);
+        }
+
+        .contact-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 14px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .contact-card a { color: var(--blue); }
+
+        #copyright {
+            background: var(--navy);
+            color: white;
+        }
+
+        @media (max-width: 736px) {
+            .post.featured { padding: 40px 22px; }
+            #intro h1 { font-size: 2.5rem; }
+            .project-card img { height: auto; }
         }
     </style>
-
 </head>
-	<body class="is-preload">
 
-		<!-- Wrapper -->
-		
-			<div id="wrapper" class="fade-in">
+<body class="is-preload">
 
-				<!-- Intro -->
-				 	
-					<div id="intro">
-						<h1>Hi, I am Verlyn T. Hinlayagan<br />
-						</h1>
-						<p>First-Year BS Information System Student at Davao del Norte State College (DNSC)</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+<div id="wrapper" class="fade-in">
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">VERLYN PORTFOLIO</a>
-					</header>
+    <div id="intro">
+        <h1>Hi, I'm<br>Verlyn T. Hinlayagan</h1>
+        <p>BS Information Systems Student | Aspiring IT Professional</p>
+        <ul class="actions">
+            <li><a href="#about" class="button">Explore My Portfolio</a></li>
+        </ul>
+    </div>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-    <li class="active"><a href="#intro">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#learning">Learning</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certificate">Certificates</a></li>
-    <li><a href="#contact">Contact</a></li>
-</ul>
-						<ul class="icons">
-							
-							<li><a href="https://www.facebook.com/veiyah" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="https://www.threads.com/@itsveiyahlyn?xmt=AQG07C6uSTciyxfk0v2ja_7gi41GttsfRod07XTuFoAL4Eo" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
-
-				<!-- Main -->
-					<div id="main">
-
-						<!-- Featured Post -->
-						
-							<article id="about" class="post featured">
-								<header class="major">
-								
-									<h2>ABOUT ME</h2>
-									<p>I am Verlyn T. Hinlayagan, a first-year Bachelor of Science in Information Systems (BSIS) student at Davao del Norte State College. I am passionate about both technology and business, and I aspire to bridge the gap between these two fields through innovative information systems solutions.<br />
-									As a graduate of the Accountancy, Business, and Management (ABM) strand, I developed a strong foundation in accounting, financial management, and business processes. This background inspired me to pursue Information Systems, where I can combine my business knowledge with technical skills to create efficient and impactful solutions.<br />
-									Currently, I am learning Java programming, database management systems, and software development concepts. I enjoy exploring new technologies and continuously improving my skills through learning and hands-on projects.
-
-									I believe that dedication, adaptability, and continuous learning are the keys to personal and professional growth. My goal is to become a skilled Information Systems professional who can contribute to the digital transformation of businesses and organizations.
-									</p>
-								</header>
-								
-								
-							</article>
-					
-
-						<!-- Posts -->
-						 
-						 <article id="learning" class="post featured">
-    <header class="major">
-        <h2>Currently Learning</h2>
+    <header id="header">
+        <a href="#intro" class="logo">VERLYN PORTFOLIO</a>
     </header>
 
-    <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;">
+    <nav id="nav">
+        <ul class="links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#learning">Learning</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificate">Certificate</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-        <div>
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo" width="80">
-            <p>Java</p>
-        </div>
+    <div id="main">
 
-        <div>
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL Logo" width="80">
-            <p>MySQL</p>
-        </div>
+        <article id="about" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">About Me</h2>
+                <p class="intro-text">
+                    I am Verlyn T. Hinlayagan, a Bachelor of Science in
+                    Information Systems student at Davao del Norte State College.
+                    I am passionate about technology, business, and discovering
+                    how information systems can make everyday processes more
+                    efficient and meaningful.
+                    <br><br>
+                    Coming from an Accountancy, Business, and Management (ABM)
+                    background, I developed an interest in accounting, financial
+                    management, and business operations. This inspired me to
+                    pursue Information Systems, where I can connect business
+                    knowledge with technology.
+                    <br><br>
+                    I am currently developing my knowledge of Java programming,
+                    database management, and software development. I enjoy
+                    learning new skills, exploring technology, and gaining
+                    experience through academic activities and projects.
+                    <br><br>
+                    My goal is to grow into an Information Systems professional
+                    who can contribute creative and practical solutions to
+                    businesses and organizations.
+                </p>
+            </header>
+        </article>
 
-        <div>
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="NetBeans IDE Logo" width="80">
-            <p>NetBeans IDE</p>
-        </div>
+        <article id="learning" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">Currently Learning</h2>
+                <p>Technologies and tools I am exploring and developing skills in.</p>
+            </header>
 
-        <div>
-            <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png" alt="Database Logo"width="80">
-            <p>Database Systems</p>
-        </div>
+            <div class="learning-grid">
+                <div class="info-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                    <h3>Java</h3>
+                    <p>Programming fundamentals</p>
+                </div>
+
+                <div class="info-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+                    <h3>MySQL</h3>
+                    <p>Database management</p>
+                </div>
+
+                <div class="info-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="Apache NetBeans">
+                    <h3>NetBeans IDE</h3>
+                    <p>Java development environment</p>
+                </div>
+
+                <div class="info-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png" alt="Database">
+                    <h3>Database Systems</h3>
+                    <p>Data organization and management</p>
+                </div>
+            </div>
+        </article>
+
+        <article id="education" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">Academic Background</h2>
+            </header>
+
+            <div class="education-item">
+                <h3>Bachelor of Science in Information Systems</h3>
+                <p>Davao del Norte State College</p>
+                <strong>2025 – Present</strong>
+            </div>
+
+            <div class="education-item">
+                <h3>Senior High School – Accountancy, Business and Management</h3>
+                <p>Carmen National High School</p>
+                <strong>2023 – 2025</strong>
+            </div>
+        </article>
+
+        <article id="skills" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">My Skills</h2>
+                <p>My current learning progress and personal strengths.</p>
+            </header>
+
+            <div class="skill">
+                <div class="skill-label"><span>Accounting Skills</span><span>80%</span></div>
+                <progress value="80" max="100"></progress>
+            </div>
+
+            <div class="skill">
+                <div class="skill-label"><span>Java / Swing</span><span>60%</span></div>
+                <progress value="60" max="100"></progress>
+            </div>
+
+            <div class="skill">
+                <div class="skill-label"><span>NetBeans IDE</span><span>60%</span></div>
+                <progress value="60" max="100"></progress>
+            </div>
+
+            <div class="skill">
+                <div class="skill-label"><span>MySQL Database</span><span>50%</span></div>
+                <progress value="50" max="100"></progress>
+            </div>
+
+            <div class="skills-grid">
+                <div class="info-card"><h3>Communication</h3></div>
+                <div class="info-card"><h3>Adaptability</h3></div>
+                <div class="info-card"><h3>Teamwork</h3></div>
+                <div class="info-card"><h3>Continuous Learning</h3></div>
+            </div>
+        </article>
+
+        <article id="projects" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">Featured Projects</h2>
+                <p>Academic projects and information systems concepts I have worked on.</p>
+            </header>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <img src="images/IMS-Prototype.png"
+                         alt="Café Michii POS and Inventory Management System prototype">
+
+                    <h3>Information System Development Plan for Café Michii</h3>
+
+                    <p>
+                        A proposed Web-Based Point of Sale and Inventory
+                        Management System designed to support the daily
+                        operations of a café.
+                    </p>
+
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li>Customer transaction management</li>
+                        <li>Inventory monitoring</li>
+                        <li>Sales record management</li>
+                        <li>Improved operational organization</li>
+                    </ul>
+
+                    <h4>Technologies and Concepts</h4>
+                    <ul>
+                        <li>System Analysis</li>
+                        <li>Database Design</li>
+                        <li>Business Process Planning</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <img src="images/Booking-Management.png"
+                         alt="Casa La Perla Davao Booking Management System prototype">
+
+                    <h3>Booking Management System for Casa La Perla Davao</h3>
+
+                    <p>
+                        A proposed Booking Management System concept intended
+                        to organize accommodation reservations and booking
+                        information.
+                    </p>
+
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li>Guest reservation management</li>
+                        <li>Accommodation tracking</li>
+                        <li>Payment record organization</li>
+                        <li>Booking information management</li>
+                    </ul>
+
+                    <h4>Expected Benefits</h4>
+                    <ul>
+                        <li>More organized booking processes</li>
+                        <li>Better record management</li>
+                        <li>Improved customer service</li>
+                    </ul>
+                </div>
+
+            </div>
+        </article>
+
+        <article id="certificate" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">Certificate & Achievement</h2>
+            </header>
+
+            <h3>Best Original Story Award</h3>
+
+            <img class="certificate-image"
+                 src="images/Certificate.jpeg"
+                 alt="Best Original Story Award certificate">
+
+            <p>
+                Recognized for the original story <strong>"Gunit"</strong>
+                during the Multimedia Festival 2025.
+            </p>
+        </article>
+
+        <article id="contact" class="post featured">
+            <header class="major">
+                <h2 class="section-heading">Let's Connect</h2>
+                <p>Feel free to reach out or connect with me online.</p>
+            </header>
+
+            <div class="contact-card">
+                <p><strong>Email</strong><br>
+                    <a href="mailto:tabataveiyah@gmail.com">
+                        tabataveiyah@gmail.com
+                    </a>
+                </p>
+
+                <p><strong>Facebook</strong><br>
+                    <a href="https://www.facebook.com/veiyah/"
+                       target="_blank" rel="noopener noreferrer">
+                        Verlyn Tabata Hinlayagan
+                    </a>
+                </p>
+
+                <p><strong>Threads</strong><br>
+                    <a href="https://www.threads.com/@itsveiyahlyn"
+                       target="_blank" rel="noopener noreferrer">
+                        @itsveiyahlyn
+                    </a>
+                </p>
+            </div>
+        </article>
 
     </div>
-</article>
 
-<article id="education" class="post featured">
-	<header class="major"> <h2> Academic Background</h2> 
-	</header> <h3> Bachelor of Science in Information Systems</h3> 
-	<p> Davao del Norte State College<br> <strong>2025 - Present</strong> </p> <h3> 
-		Senior High School - Accountancy and Business Management (ABM)</h3> 
-		<p> Carmen National High School<br> <strong>2023 - 2025</strong> </p> 
-	</article>
-
-    <!-- Skills -->
-<article id="skills" class="post featured">
-
-<header class="major">
-    <h2>Skills</h2>
-</header>
-
-<p>Accounting Skills - 80%</p>
-<progress value="80" max="100"></progress>
-
-<p>Java/Swing - 60%</p>
-<progress value="60" max="100"></progress>
-
-<p>NetBeans IDE - 60%</p>
-<progress value="60" max="100"></progress>
-
-<p>MySQL Database - 50%</p>
-<progress value="50" max="100"></progress>
-
-<hr>
-
-<ul>
-    <li>Communication</li>
-    <li>Adaptability</li>
-    <li>Teamwork</li>
-    <li>Continuous Learning</li>
-</ul>
-
-</article>
-
-<!-- Featured Projects -->
-<article id="projects" class="post featured">
-    <header class="major">
-        <h2> Featured Projects</h2>
-    </header>
-
-    <h3> Information System Development Plan for Café Michii</h3>
-
-    <!-- Replace with your project image -->
-   <div style="text-align:center;">
-    <img src="images/IMS-Prototype.png"
-         alt="POS and Inventory Management System Prototype"
-         style="max-width:50%; border-radius:10px;">
-</div>
-
-    <p>
-        Developed a Web-Based Point of Sale and Inventory Management System
-        designed to:
-    </p>
-
-    <ul>
-        <li>Manage customer transactions</li>
-        <li>Monitor inventory levels</li>
-        <li>Generate sales records</li>
-        <li>Improve operational efficiency</li>
-    </ul>
-
-    <h4>Technologies Used</h4>
-
-    <ul>
-        <li>System Analysis</li>
-        <li>Database Design</li>
-        <li>Business Process Planning</li>
-    </ul>
-</article>
-
-<article class="post featured">
-
-    <h3> Booking Management System for Casa La Perla Davao</h3>
-
-    <!-- Replace with your project image -->
-    <img src="images/Booking-Management.png"
-     alt="Booking Management System Prototype"
-     style="max-width:50%; border-radius:10px;">
-
-    <p>
-        Developed a Booking Management System to:
-    </p>
-
-    <ul>
-        <li>Manage guest reservations</li>
-        <li>Track accommodations</li>
-        <li>Record payments</li>
-        <li>Organize booking information</li>
-    </ul>
-
-    <h4>Benefits</h4>
-
-    <ul>
-        <li>Faster booking process</li>
-        <li>Better record management</li>
-        <li>Improved customer experience</li>
-    </ul>
-
-</article>
-
-<!-- Certificate -->
-<article id="certificate" class="post featured">
-    <header class="major">
-        <h2> Certificate & Achievement</h2>
-    </header>
-
-    <h3> Best Original Story Award</h3>
-
-    <!-- Replace with your certificate image -->
-    <div style="text-align:center;">
-    <img src="images/Certificate.jpeg"
-         alt="Best Original Story Award"
-         style="max-width:50%; border-radius:10px;">
-
-	</div>
-    <p>
-        Awarded for the original story
-        <strong>"Gunit"</strong>
-        during the Multimedia Festival 2025.
-    </p>
-</article>
-
-
-
-<!-- Contact -->
-<article id="contact" class="post featured">
-    <header class="major">
-        <h2> Connect With Me</h2>
-    </header>
-
-    <p>
-         <strong>Email:</strong><br>
-        <a href="mailto:tabataveiyah@gmail.com">
-            tabataveiyah@gmail.com
-        </a>
-    </p>
-
-    <p>
-    <strong>Facebook:</strong><br>
-    <a href="https://www.facebook.com/veiyah/">
-        Verlyn Tabata Hinlayagan
-    </a>
-</p>
-</article>
- 
+    <div id="copyright">
+        <ul>
+            <li>&copy; 2027 Verlyn T. Hinlayagan</li>
+            <li>Personal Portfolio</li>
+        </ul>
+    </div>
 
 </div>
-						
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul>
-    <li>&copy; 2026 Verlyn T. Hinlayagan</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
 
-			</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+</body>
 </html>
+```

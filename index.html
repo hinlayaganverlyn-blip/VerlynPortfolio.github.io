@@ -220,350 +220,94 @@
             .project-card img { height: auto; }
         }
         
-/* ===== TEXT VISIBILITY FIX ===== */
+
+
+/* ===== IMPROVED TEXT VISIBILITY ===== */
 
 #main {
-    background: #ffffff !important;
+    background: #142b45 !important;
 }
 
-#main > .post {
-    background: #ffffff !important;
-    color: #405064 !important;
+#main > article.post.featured {
+    background: #142b45 !important;
+    color: #f4f7fb !important;
 }
 
-#main h2,
-#main h3,
-#main h4 {
+/* Section headings */
+#main > article.post.featured h2 {
+    color: #55bdf0 !important;
+}
+
+/* General section text */
+#main > article.post.featured > header p,
+#main > article.post.featured > p,
+#main > article.post.featured > ul li {
+    color: #f4f7fb !important;
+}
+
+/* Learning and personal skills cards */
+#main > article.post.featured .info-card {
+    background: #f4f7fb !important;
+}
+
+#main > article.post.featured .info-card h3,
+#main > article.post.featured .info-card p {
     color: #142b45 !important;
 }
 
-#main p,
-#main li,
-#main strong,
-#main .education-item,
-#main .skill-label {
-    color: #405064 !important;
+/* Education */
+#main > article.post.featured .education-item h3 {
+    color: #55bdf0 !important;
 }
 
-#main .section-heading {
+#main > article.post.featured .education-item p,
+#main > article.post.featured .education-item strong {
+    color: #f4f7fb !important;
+}
+
+/* Skills */
+#main > article.post.featured .skill-label,
+#main > article.post.featured .skill-label span {
+    color: #f4f7fb !important;
+}
+
+progress {
+    accent-color: #55bdf0 !important;
+}
+
+/* Project cards */
+#main > article.post.featured .project-card {
+    background: #f4f7fb !important;
+}
+
+#main > article.post.featured .project-card h3,
+#main > article.post.featured .project-card p,
+#main > article.post.featured .project-card li {
+    color: #142b45 !important;
+}
+
+#main > article.post.featured .project-card h4 {
     color: #3979b9 !important;
 }
 
-.info-card {
+/* Certificate */
+#main > article.post.featured#certificate > h3 {
+    color: #55bdf0 !important;
+}
+
+/* Contact card */
+#main > article.post.featured .contact-card {
     background: #f4f7fb !important;
 }
 
-.info-card h3,
-.info-card p {
+#main > article.post.featured .contact-card p,
+#main > article.post.featured .contact-card strong {
     color: #142b45 !important;
 }
 
-.project-card {
-    background: #f4f7fb !important;
+#main > article.post.featured .contact-card a {
+    color: #3979b9 !important;
 }
-
-.project-card h3,
-.project-card h4,
-.project-card p,
-.project-card li {
-    color: #405064 !important;
-}
-
-.contact-card {
-    background: #f4f7fb !important;
-}
-
-.contact-card p,
-.contact-card strong {
-    color: #142b45 !important;
-}
-
-.education-item h3 {
-    color: #142b45 !important;
-}
-
-.skill-label {
-    color: #142b45 !important;
-}
-
     </style>
 </head>
-
 <body class="is-preload">
-
-<div id="wrapper" class="fade-in">
-
-    <div id="intro">
-        <h1>Hi, I'm<br>Verlyn T. Hinlayagan</h1>
-        <p>BS Information Systems Student | Aspiring IT Professional</p>
-        <ul class="actions">
-            <li><a href="#about" class="button">Explore My Portfolio</a></li>
-        </ul>
-    </div>
-
-    <header id="header">
-        <a href="#intro" class="logo">VERLYN PORTFOLIO</a>
-    </header>
-
-    <nav id="nav">
-        <ul class="links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#learning">Learning</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#certificate">Certificate</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <div id="main">
-
-        <article id="about" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">About Me</h2>
-                <p class="intro-text">
-                    I am Verlyn T. Hinlayagan, a Bachelor of Science in
-                    Information Systems student at Davao del Norte State College.
-                    I am passionate about technology, business, and discovering
-                    how information systems can make everyday processes more
-                    efficient and meaningful.
-                    <br><br>
-                    Coming from an Accountancy, Business, and Management (ABM)
-                    background, I developed an interest in accounting, financial
-                    management, and business operations. This inspired me to
-                    pursue Information Systems, where I can connect business
-                    knowledge with technology.
-                    <br><br>
-                    I am currently developing my knowledge of Java programming,
-                    database management, and software development. I enjoy
-                    learning new skills, exploring technology, and gaining
-                    experience through academic activities and projects.
-                    <br><br>
-                    My goal is to grow into an Information Systems professional
-                    who can contribute creative and practical solutions to
-                    businesses and organizations.
-                </p>
-            </header>
-        </article>
-
-        <article id="learning" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">Currently Learning</h2>
-                <p>Technologies and tools I am exploring and developing skills in.</p>
-            </header>
-
-            <div class="learning-grid">
-                <div class="info-card">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
-                    <h3>Java</h3>
-                    <p>Programming fundamentals</p>
-                </div>
-
-                <div class="info-card">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
-                    <h3>MySQL</h3>
-                    <p>Database management</p>
-                </div>
-
-                <div class="info-card">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="Apache NetBeans">
-                    <h3>NetBeans IDE</h3>
-                    <p>Java development environment</p>
-                </div>
-
-                <div class="info-card">
-                    <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png" alt="Database">
-                    <h3>Database Systems</h3>
-                    <p>Data organization and management</p>
-                </div>
-            </div>
-        </article>
-
-        <article id="education" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">Academic Background</h2>
-            </header>
-
-            <div class="education-item">
-                <h3>Bachelor of Science in Information Systems</h3>
-                <p>Davao del Norte State College</p>
-                <strong>2025 – Present</strong>
-            </div>
-
-            <div class="education-item">
-                <h3>Senior High School – Accountancy, Business and Management</h3>
-                <p>Carmen National High School</p>
-                <strong>2023 – 2025</strong>
-            </div>
-        </article>
-
-        <article id="skills" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">My Skills</h2>
-                <p>My current learning progress and personal strengths.</p>
-            </header>
-
-            <div class="skill">
-                <div class="skill-label"><span>Accounting Skills</span><span>80%</span></div>
-                <progress value="80" max="100"></progress>
-            </div>
-
-            <div class="skill">
-                <div class="skill-label"><span>Java / Swing</span><span>60%</span></div>
-                <progress value="60" max="100"></progress>
-            </div>
-
-            <div class="skill">
-                <div class="skill-label"><span>NetBeans IDE</span><span>60%</span></div>
-                <progress value="60" max="100"></progress>
-            </div>
-
-            <div class="skill">
-                <div class="skill-label"><span>MySQL Database</span><span>50%</span></div>
-                <progress value="50" max="100"></progress>
-            </div>
-
-            <div class="skills-grid">
-                <div class="info-card"><h3>Communication</h3></div>
-                <div class="info-card"><h3>Adaptability</h3></div>
-                <div class="info-card"><h3>Teamwork</h3></div>
-                <div class="info-card"><h3>Continuous Learning</h3></div>
-            </div>
-        </article>
-
-        <article id="projects" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">Featured Projects</h2>
-                <p>Academic projects and information systems concepts I have worked on.</p>
-            </header>
-
-            <div class="project-grid">
-
-                <div class="project-card">
-                    <img src="images/IMS-Prototype.png"
-                         alt="Café Michii POS and Inventory Management System prototype">
-
-                    <h3>Information System Development Plan for Café Michii</h3>
-
-                    <p>
-                        A proposed Web-Based Point of Sale and Inventory
-                        Management System designed to support the daily
-                        operations of a café.
-                    </p>
-
-                    <h4>Key Features</h4>
-                    <ul>
-                        <li>Customer transaction management</li>
-                        <li>Inventory monitoring</li>
-                        <li>Sales record management</li>
-                        <li>Improved operational organization</li>
-                    </ul>
-
-                    <h4>Technologies and Concepts</h4>
-                    <ul>
-                        <li>System Analysis</li>
-                        <li>Database Design</li>
-                        <li>Business Process Planning</li>
-                    </ul>
-                </div>
-
-                <div class="project-card">
-                    <img src="images/Booking-Management.png"
-                         alt="Casa La Perla Davao Booking Management System prototype">
-
-                    <h3>Booking Management System for Casa La Perla Davao</h3>
-
-                    <p>
-                        A proposed Booking Management System concept intended
-                        to organize accommodation reservations and booking
-                        information.
-                    </p>
-
-                    <h4>Key Features</h4>
-                    <ul>
-                        <li>Guest reservation management</li>
-                        <li>Accommodation tracking</li>
-                        <li>Payment record organization</li>
-                        <li>Booking information management</li>
-                    </ul>
-
-                    <h4>Expected Benefits</h4>
-                    <ul>
-                        <li>More organized booking processes</li>
-                        <li>Better record management</li>
-                        <li>Improved customer service</li>
-                    </ul>
-                </div>
-
-            </div>
-        </article>
-
-        <article id="certificate" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">Certificate & Achievement</h2>
-            </header>
-
-            <h3>Best Original Story Award</h3>
-
-            <img class="certificate-image"
-                 src="images/Certificate.jpeg"
-                 alt="Best Original Story Award certificate">
-
-            <p>
-                Recognized for the original story <strong>"Gunit"</strong>
-                during the Multimedia Festival 2025.
-            </p>
-        </article>
-
-        <article id="contact" class="post featured">
-            <header class="major">
-                <h2 class="section-heading">Let's Connect</h2>
-                <p>Feel free to reach out or connect with me online.</p>
-            </header>
-
-            <div class="contact-card">
-                <p><strong>Email</strong><br>
-                    <a href="mailto:tabataveiyah@gmail.com">
-                        tabataveiyah@gmail.com
-                    </a>
-                </p>
-
-                <p><strong>Facebook</strong><br>
-                    <a href="https://www.facebook.com/veiyah/"
-                       target="_blank" rel="noopener noreferrer">
-                        Verlyn Tabata Hinlayagan
-                    </a>
-                </p>
-
-                <p><strong>Threads</strong><br>
-                    <a href="https://www.threads.com/@itsveiyahlyn"
-                       target="_blank" rel="noopener noreferrer">
-                        @itsveiyahlyn
-                    </a>
-                </p>
-            </div>
-        </article>
-
-    </div>
-
-    <div id="copyright">
-        <ul>
-            <li>&copy; 2027 Verlyn T. Hinlayagan</li>
-            <li>Personal Portfolio</li>
-        </ul>
-    </div>
-
-</div>
-
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.scrollex.min.js"></script>
-<script src="assets/js/jquery.scrolly.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
-
-</body>
-</html>
-```

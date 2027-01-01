@@ -1056,62 +1056,61 @@
 
     <!-- SECTION NAVIGATION SCRIPT -->
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const navLinks = document.querySelectorAll('#nav a[href^="#"]');
-            const sections = document.querySelectorAll('#main > article');
-            const sectionLinks = document.querySelectorAll('a[href^="#"]');
+    document.addEventListener("DOMContentLoaded", function () {
+        const main = document.querySelector("#main");
+        const sections = document.querySelectorAll("#main > article");
+        const navLinks = document.querySelectorAll('#nav a[href^="#"]');
+        const allLinks = document.querySelectorAll('a[href^="#"]');
 
-            function showSection(sectionId) {
-                const selectedSection = document.getElementById(sectionId);
+        function showSection(targetId) {
+            const target = document.getElementById(targetId);
 
-                if (!selectedSection || !selectedSection.closest('#main')) {
-                    return;
-                }
-
-                sections.forEach(section => {
-                    section.classList.toggle(
-                        'active-section',
-                        section.id === sectionId
-                    );
-                });
-
-                navLinks.forEach(link => {
-                    const isActive = link.getAttribute('href') === '#' + sectionId;
-                    link.classList.toggle('active', isActive);
-
-                    if (isActive) {
-                        link.setAttribute('aria-current', 'page');
-                    } else {
-                        link.removeAttribute('aria-current');
-                    }
-                });
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!target || !main.contains(target)) {
+                targetId = "home";
             }
 
-            sectionLinks.forEach(link => {
-                link.addEventListener('click', function (event) {
-                    const sectionId = this.getAttribute('href').slice(1);
-                    const target = document.getElementById(sectionId);
+            sections.forEach(section => {
+                section.classList.toggle(
+                    "active-section",
+                    section.id === targetId
+                );
+            });
 
-                    if (!target || !target.closest('#main')) {
-                        return;
-                    }
+            navLinks.forEach(link => {
+                const isActive =
+                    link.getAttribute("href") === "#" + targetId;
 
+                link.classList.toggle("active", isActive);
+
+                if (isActive) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        allLinks.forEach(link => {
+            link.addEventListener("click", function (event) {
+                const targetId = this.getAttribute("href").substring(1);
+                const target = document.getElementById(targetId);
+
+                if (target && main.contains(target)) {
                     event.preventDefault();
-                    showSection(sectionId);
-                    history.pushState(null, '', '#' + sectionId);
-                });
+                    showSection(targetId);
+                    history.pushState(null, "", "#" + targetId);
+                }
             });
-
-            window.addEventListener('popstate', function () {
-                const sectionId = window.location.hash.slice(1) || 'home';
-                showSection(sectionId);
-            });
-
-            const initialSection = window.location.hash.slice(1) || 'home';
-            showSection(initialSection);
         });
+
+        window.addEventListener("popstate", function () {
+            showSection(location.hash.substring(1) || "home");
+        });
+
+        showSection(location.hash.substring(1) || "home");
+    });
     </script>
 </body>
 </html>

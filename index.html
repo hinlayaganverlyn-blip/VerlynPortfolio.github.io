@@ -109,7 +109,9 @@
             min-height: calc(100vh - 55px);
             margin: 0;
             padding: 65px 8%;
-            background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+            background:
+                radial-gradient(circle at 8% 12%, rgba(85, 189, 240, 0.10), transparent 25%),
+                linear-gradient(135deg, #142b45, #0d1e32);
             color: var(--light);
             box-sizing: border-box;
         }
@@ -610,6 +612,29 @@
             }
         }
 
+
+        @media (max-width: 480px) {
+            #nav .links {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: thin;
+            }
+
+            #nav .links li {
+                flex: 0 0 auto;
+            }
+
+            #nav .links li a {
+                padding: 13px 11px;
+                font-size: 0.62rem;
+            }
+
+            .contact-card {
+                padding: 22px;
+            }
+        }
+
         /* REDUCE MOTION FOR ACCESSIBILITY */
         @media (prefers-reduced-motion: reduce) {
             *,
@@ -695,9 +720,11 @@
                             <p>
                                 I am currently developing my knowledge of Java
                                 programming, database management, and software
-                                development. I enjoy learning new skills, exploring
-                                technology, and gaining experience through academic
-                                activities and projects.
+                                development. I am also learning to use Cisco Packet
+                                Tracer for network simulations and Visual Studio Code
+                                for coding and web development. I enjoy learning new
+                                skills, exploring technology, and gaining experience
+                                through academic activities and projects.
                             </p>
                         </div>
 
@@ -841,6 +868,22 @@
                         <div class="skill">
                             <div class="skill-label">
                                 <span>MySQL</span>
+                                <span>50%</span>
+                            </div>
+                            <progress value="50" max="100"></progress>
+                        </div>
+
+                        <div class="skill">
+                            <div class="skill-label">
+                                <span>Cisco Packet Tracer</span>
+                                <span>50%</span>
+                            </div>
+                            <progress value="50" max="100"></progress>
+                        </div>
+
+                        <div class="skill">
+                            <div class="skill-label">
+                                <span>Visual Studio Code</span>
                                 <span>50%</span>
                             </div>
                             <progress value="50" max="100"></progress>
@@ -1014,71 +1057,60 @@
     <!-- SECTION NAVIGATION SCRIPT -->
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const navLinks = document.querySelectorAll(
-                '#nav a[href^="#"]'
-            );
-
-            const sections = document.querySelectorAll(
-                '#main > article'
-            );
+            const navLinks = document.querySelectorAll('#nav a[href^="#"]');
+            const sections = document.querySelectorAll('#main > article');
+            const sectionLinks = document.querySelectorAll('a[href^="#"]');
 
             function showSection(sectionId) {
-                const selectedSection =
-                    document.getElementById(sectionId);
+                const selectedSection = document.getElementById(sectionId);
 
-                if (
-                    !selectedSection ||
-                    !selectedSection.closest('#main')
-                ) {
+                if (!selectedSection || !selectedSection.closest('#main')) {
                     return;
                 }
 
                 sections.forEach(section => {
-                    section.classList.remove('active-section');
+                    section.classList.toggle(
+                        'active-section',
+                        section.id === sectionId
+                    );
                 });
-
-                selectedSection.classList.add('active-section');
 
                 navLinks.forEach(link => {
-                    link.classList.toggle(
-                        'active',
-                        link.getAttribute('href') === '#' + sectionId
-                    );
+                    const isActive = link.getAttribute('href') === '#' + sectionId;
+                    link.classList.toggle('active', isActive);
+
+                    if (isActive) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
                 });
 
-                window.scrollTo(0, 0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            navLinks.forEach(link => {
+            sectionLinks.forEach(link => {
                 link.addEventListener('click', function (event) {
+                    const sectionId = this.getAttribute('href').slice(1);
+                    const target = document.getElementById(sectionId);
+
+                    if (!target || !target.closest('#main')) {
+                        return;
+                    }
+
                     event.preventDefault();
-
-                    const sectionId =
-                        this.getAttribute('href').substring(1);
-
                     showSection(sectionId);
-
-                    history.replaceState(
-                        null,
-                        '',
-                        '#' + sectionId
-                    );
+                    history.pushState(null, '', '#' + sectionId);
                 });
             });
 
-            const requestedSection =
-                window.location.hash.substring(1);
+            window.addEventListener('popstate', function () {
+                const sectionId = window.location.hash.slice(1) || 'home';
+                showSection(sectionId);
+            });
 
-            const firstSection = 'home';
-
-            if (
-                requestedSection &&
-                document.getElementById(requestedSection)
-            ) {
-                showSection(requestedSection);
-            } else {
-                showSection(firstSection);
-            }
+            const initialSection = window.location.hash.slice(1) || 'home';
+            showSection(initialSection);
         });
     </script>
 </body>

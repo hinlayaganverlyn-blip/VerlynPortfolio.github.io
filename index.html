@@ -425,6 +425,35 @@
             font-size: 1.1rem;
         }
 
+        /* LEARNING CARD LOGOS */
+        .learning-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 260px;
+        }
+
+        .learning-logo {
+            display: block;
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            padding: 10px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #e5ebf2;
+            border-radius: 16px;
+        }
+
+        .learning-logo.database-logo {
+            padding: 13px;
+        }
+
+        .learning-card h3 {
+            margin-top: 0;
+        }
+
         .info-card p {
             margin-bottom: 0;
             color: var(--text);
@@ -749,7 +778,11 @@
                 </p>
 
                 <div class="learning-grid">
-                    <div class="info-card">
+                    <div class="info-card learning-card">
+                        <img class="learning-logo"
+                             src="https://cdn.simpleicons.org/java/ED8B00"
+                             alt="Java logo"
+                             loading="lazy">
                         <h3>Java Programming</h3>
                         <p>
                             Learning programming fundamentals, object-oriented
@@ -757,7 +790,11 @@
                         </p>
                     </div>
 
-                    <div class="info-card">
+                    <div class="info-card learning-card">
+                        <img class="learning-logo"
+                             src="https://cdn.simpleicons.org/mysql/4479A1"
+                             alt="MySQL logo"
+                             loading="lazy">
                         <h3>MySQL</h3>
                         <p>
                             Learning database creation, SQL queries,
@@ -765,7 +802,11 @@
                         </p>
                     </div>
 
-                    <div class="info-card">
+                    <div class="info-card learning-card">
+                        <img class="learning-logo"
+                             src="https://cdn.simpleicons.org/apachenetbeanside/1B6AC6"
+                             alt="Apache NetBeans IDE logo"
+                             loading="lazy">
                         <h3>NetBeans IDE</h3>
                         <p>
                             Exploring the development environment and
@@ -774,7 +815,18 @@
                         </p>
                     </div>
 
-                    <div class="info-card">
+                    <div class="info-card learning-card">
+                        <svg class="learning-logo database-logo" viewBox="0 0 64 64"
+                             role="img" aria-label="Database icon"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="32" cy="13" rx="21" ry="8" fill="#3979b9"/>
+                            <path d="M11 13v34c0 4.4 9.4 8 21 8s21-3.6 21-8V13"
+                                  fill="#55bdf0"/>
+                            <path d="M11 24c0 4.4 9.4 8 21 8s21-3.6 21-8M11 36c0 4.4 9.4 8 21 8s21-3.6 21-8"
+                                  fill="none" stroke="#142b45" stroke-width="3"/>
+                            <path d="M11 13c0 4.4 9.4 8 21 8s21-3.6 21-8"
+                                  fill="none" stroke="#142b45" stroke-width="3"/>
+                        </svg>
                         <h3>Database Systems</h3>
                         <p>
                             Understanding how databases organize,
@@ -782,7 +834,11 @@
                         </p>
                     </div>
 
-                    <div class="info-card">
+                    <div class="info-card learning-card">
+                        <img class="learning-logo"
+                             src="https://cdn.simpleicons.org/cisco/1BA0D7"
+                             alt="Cisco logo"
+                             loading="lazy">
                         <h3>Cisco Packet Tracer</h3>
                         <p>
                             Practicing network design, device configuration,
@@ -791,7 +847,11 @@
                         </p>
                     </div>
 
-                    <div class="info-card">
+                    <div class="info-card learning-card">
+                        <img class="learning-logo"
+                             src="https://cdn.simpleicons.org/visualstudiocode/007ACC"
+                             alt="Visual Studio Code logo"
+                             loading="lazy">
                         <h3>Visual Studio Code</h3>
                         <p>
                             Exploring a code editor for writing, editing,

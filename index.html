@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
@@ -7,109 +7,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="assets/css/main.css">
-    <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
-/* ===== SHOW ONLY ONE SECTION AT A TIME ===== */
+    <noscript>
+        <link rel="stylesheet" href="assets/css/noscript.css">
+    </noscript>
 
-#main > article {
-    display: none;
-}
-
-#main > article.active-section {
-    display: block;
-}
     <style>
         :root {
             --navy: #142b45;
             --blue: #3979b9;
+            --cyan: #55bdf0;
             --light: #f4f7fb;
             --text: #405064;
         }
 
-        html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             background: var(--light);
             color: var(--text);
             font-family: Arial, sans-serif;
+            margin: 0;
         }
 
-        #wrapper { background: var(--light); }
-
-        #intro {
-            background: linear-gradient(135deg, #142b45, #315f8b);
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 50px 20px;
+        #wrapper {
+            background: var(--light);
+            min-height: 100vh;
         }
 
-        #intro h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            line-height: 1.15;
-            color: white;
-            text-transform: none;
-            letter-spacing: -2px;
-        }
-
-        #intro p {
-            color: #e0ebf7;
-            font-size: 1.1rem;
-            margin-top: 15px;
-        }
-
-        #intro .button {
-            background: white;
-            color: var(--navy) !important;
-            border-radius: 30px;
-            border: none;
-            padding: 0 30px;
-        }
-
-        #header .logo {
-            background: var(--navy);
-            border: none;
-            border-radius: 8px;
-            font-size: 1.3rem;
-        }
+        /* NAVIGATION */
 
         #nav {
             background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        #nav .links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #nav .links li {
+            margin: 0;
         }
 
         #nav .links li a {
+            display: block;
+            color: white !important;
             font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 18px 20px;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
         }
+
+        #nav .links li a:hover,
+        #nav .links li a.active {
+            color: var(--cyan) !important;
+            border-bottom-color: var(--cyan);
+        }
+
+        /* MAIN SECTION DISPLAY */
 
         #main {
-            background: white;
+            background: var(--navy);
+            width: 100%;
+            min-height: calc(100vh - 55px);
+            margin: 0;
+            padding: 0;
         }
 
-        .post.featured {
+        #main > article {
+            display: none !important;
+            width: 100%;
+            min-height: calc(100vh - 55px);
+            margin: 0 !important;
             padding: 65px 8%;
+            background: var(--navy) !important;
+            color: var(--light) !important;
+        }
+
+        #main > article.active-section {
+            display: block !important;
         }
 
         .section-heading {
-            color: var(--navy);
-            font-size: 2rem;
-            margin-bottom: 25px;
+            color: var(--cyan) !important;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 35px;
         }
 
         .intro-text {
-            max-width: 850px;
+            max-width: 900px;
             margin: auto;
             line-height: 1.9;
             font-size: 1rem;
+            text-align: center;
+            color: var(--light) !important;
         }
+
+        .intro-text p {
+            margin-bottom: 25px;
+        }
+
+        /* LEARNING AND SKILLS CARDS */
 
         .learning-grid,
         .skills-grid,
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
             gap: 22px;
-            margin-top: 30px;
+            margin-top: 35px;
         }
 
         .info-card {
@@ -123,32 +148,49 @@
 
         .info-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(20,43,69,.09);
-        }
-
-        .info-card img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-            margin-bottom: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
         }
 
         .info-card h3 {
-            color: var(--navy);
-            font-size: 1rem;
-            margin-bottom: 8px;
+            color: var(--navy) !important;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: var(--text) !important;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* EDUCATION */
+
+        .education-container {
+            max-width: 800px;
+            margin: auto;
         }
 
         .education-item {
-            border-left: 3px solid var(--blue);
-            padding: 5px 0 15px 22px;
-            margin: 25px 0;
+            border-left: 3px solid var(--cyan);
+            padding: 10px 0 20px 25px;
+            margin: 30px 0;
         }
 
-        .education-item h3 { color: var(--navy); }
+        .education-item h3 {
+            color: var(--cyan) !important;
+            font-size: 1.3rem;
+        }
+
+        .education-item p,
+        .education-item strong {
+            color: var(--light) !important;
+            line-height: 1.8;
+        }
+
+        /* SKILLS */
 
         .skill {
-            margin: 18px 0;
+            margin: 25px 0;
             text-align: left;
         }
 
@@ -156,178 +198,495 @@
             display: flex;
             justify-content: space-between;
             font-weight: bold;
-            color: var(--navy);
+            color: var(--light) !important;
         }
 
         progress {
             width: 100%;
-            height: 12px;
-            accent-color: var(--blue);
-            margin-top: 8px;
+            height: 13px;
+            accent-color: var(--cyan);
+            margin-top: 10px;
         }
 
+        /* PROJECTS */
+
         .project-card {
-            background: white;
+            background: var(--light);
             border: 1px solid #e5ebf2;
             border-radius: 14px;
             padding: 22px;
             text-align: left;
-            box-shadow: 0 5px 18px rgba(20,43,69,.05);
+            box-shadow: 0 5px 18px rgba(0,0,0,.1);
         }
 
         .project-card img {
             width: 100%;
             height: 220px;
             object-fit: contain;
-            background: var(--light);
+            background: white;
             border-radius: 10px;
             margin-bottom: 20px;
         }
 
         .project-card h3 {
-            color: var(--navy);
+            color: var(--navy) !important;
             font-size: 1.2rem;
         }
 
         .project-card p,
         .project-card li {
+            color: var(--text) !important;
             font-size: .92rem;
             line-height: 1.7;
         }
 
         .project-card h4 {
-            color: var(--blue);
+            color: var(--blue) !important;
             margin-top: 20px;
+        }
+
+        /* CERTIFICATE */
+
+        .certificate-container {
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
         }
 
         .certificate-image {
             width: 100%;
             max-width: 650px;
             border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(20,43,69,.12);
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+            margin: 20px auto;
         }
+
+        .certificate-container h3 {
+            color: var(--cyan) !important;
+        }
+
+        .certificate-container p {
+            color: var(--light) !important;
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
 
         .contact-card {
             background: var(--light);
-            padding: 25px;
+            padding: 30px;
             border-radius: 14px;
             max-width: 600px;
             margin: auto;
         }
 
-        .contact-card a { color: var(--blue); }
-
-        #copyright {
-            background: var(--navy);
-            color: white;
+        .contact-card p {
+            color: var(--navy) !important;
+            line-height: 1.8;
         }
+
+        .contact-card a {
+            color: var(--blue) !important;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
 
         @media (max-width: 736px) {
-            .post.featured { padding: 40px 22px; }
-            #intro h1 { font-size: 2.5rem; }
-            .project-card img { height: auto; }
+            #nav .links li a {
+                font-size: .65rem;
+                padding: 12px 9px;
+            }
+
+            #main > article {
+                padding: 40px 22px;
+            }
+
+            .section-heading {
+                font-size: 2rem;
+            }
+
+            .learning-grid,
+            .skills-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card img {
+                height: auto;
+            }
         }
-        
-
-
-/* ===== IMPROVED TEXT VISIBILITY ===== */
-
-#main {
-    background: #142b45 !important;
-}
-
-#main > article.post.featured {
-    background: #142b45 !important;
-    color: #f4f7fb !important;
-}
-
-/* Section headings */
-#main > article.post.featured h2 {
-    color: #55bdf0 !important;
-}
-
-/* General section text */
-#main > article.post.featured > header p,
-#main > article.post.featured > p,
-#main > article.post.featured > ul li {
-    color: #f4f7fb !important;
-}
-
-/* Learning and personal skills cards */
-#main > article.post.featured .info-card {
-    background: #f4f7fb !important;
-}
-
-#main > article.post.featured .info-card h3,
-#main > article.post.featured .info-card p {
-    color: #142b45 !important;
-}
-
-/* Education */
-#main > article.post.featured .education-item h3 {
-    color: #55bdf0 !important;
-}
-
-#main > article.post.featured .education-item p,
-#main > article.post.featured .education-item strong {
-    color: #f4f7fb !important;
-}
-
-/* Skills */
-#main > article.post.featured .skill-label,
-#main > article.post.featured .skill-label span {
-    color: #f4f7fb !important;
-}
-
-progress {
-    accent-color: #55bdf0 !important;
-}
-
-/* Project cards */
-#main > article.post.featured .project-card {
-    background: #f4f7fb !important;
-}
-
-#main > article.post.featured .project-card h3,
-#main > article.post.featured .project-card p,
-#main > article.post.featured .project-card li {
-    color: #142b45 !important;
-}
-
-#main > article.post.featured .project-card h4 {
-    color: #3979b9 !important;
-}
-
-/* Certificate */
-#main > article.post.featured#certificate > h3 {
-    color: #55bdf0 !important;
-}
-
-/* Contact card */
-#main > article.post.featured .contact-card {
-    background: #f4f7fb !important;
-}
-
-#main > article.post.featured .contact-card p,
-#main > article.post.featured .contact-card strong {
-    color: #142b45 !important;
-}
-
-#main > article.post.featured .contact-card a {
-    color: #3979b9 !important;
-}
     </style>
 </head>
-    <script>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <!-- NAVIGATION -->
+    <nav id="nav">
+        <ul class="links">
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#learning">LEARNING</a></li>
+            <li><a href="#education">EDUCATION</a></li>
+            <li><a href="#skills">SKILLS</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#certificate">CERTIFICATE</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <main id="main">
+
+        <!-- ABOUT -->
+        <article id="about" class="active-section">
+            <h2 class="section-heading">About Me</h2>
+
+            <div class="intro-text">
+                <p>
+                    I am Verlyn T. Hinlayagan, a Bachelor of Science
+                    in Information Systems student at Davao del Norte
+                    State College. I am passionate about technology,
+                    business, and discovering how information systems
+                    can make everyday processes more efficient and meaningful.
+                </p>
+
+                <p>
+                    Coming from an Accountancy, Business, and Management
+                    (ABM) background, I developed an interest in accounting,
+                    financial management, and business operations.
+                    This inspired me to pursue Information Systems,
+                    where I can connect business knowledge with technology.
+                </p>
+
+                <p>
+                    I am currently developing my knowledge of Java
+                    programming, database management, and software
+                    development. I enjoy learning new skills, exploring
+                    technology, and gaining experience through academic
+                    activities and projects.
+                </p>
+
+                <p>
+                    My goal is to grow into an Information Systems
+                    professional who can contribute creative and
+                    practical solutions to businesses and organizations.
+                </p>
+            </div>
+        </article>
+
+        <!-- LEARNING -->
+        <article id="learning">
+            <h2 class="section-heading">What I'm Learning</h2>
+
+            <p class="intro-text">
+                I continuously explore different technologies and tools
+                to improve my knowledge and prepare for a future career
+                in Information Systems.
+            </p>
+
+            <div class="learning-grid">
+
+                <div class="info-card">
+                    <h3>Java Programming</h3>
+                    <p>
+                        Learning programming fundamentals, object-oriented
+                        programming, and building simple applications.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>MySQL</h3>
+                    <p>
+                        Learning database creation, SQL queries,
+                        data management, and database relationships.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>NetBeans IDE</h3>
+                    <p>
+                        Exploring the development environment and
+                        creating Java applications with graphical
+                        user interfaces.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Database Systems</h3>
+                    <p>
+                        Understanding how databases organize,
+                        store, manage, and retrieve information.
+                    </p>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- EDUCATION -->
+        <article id="education">
+            <h2 class="section-heading">Education</h2>
+
+            <div class="education-container">
+
+                <div class="education-item">
+                    <h3>Bachelor of Science in Information Systems</h3>
+                    <p>
+                        <strong>Davao del Norte State College</strong>
+                    </p>
+                    <p>2025 – Present</p>
+                    <p>
+                        Currently pursuing studies in Information Systems,
+                        technology, programming, and business processes.
+                    </p>
+                </div>
+
+                <div class="education-item">
+                    <h3>Senior High School – ABM Strand</h3>
+                    <p>
+                        <strong>Carmen National High School</strong>
+                    </p>
+                    <p>2023 – 2025</p>
+                    <p>
+                        Completed the Accountancy, Business, and
+                        Management strand, developing a foundation
+                        in business, accounting, and financial concepts.
+                    </p>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- SKILLS -->
+        <article id="skills">
+            <h2 class="section-heading">My Skills</h2>
+
+            <p class="intro-text">
+                These are some of the technical and personal skills
+                I have been developing through my studies and projects.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="info-card">
+                    <h3>Technical Skills</h3>
+
+                    <div class="skill">
+                        <div class="skill-label">
+                            <span>Accounting</span>
+                            <span>80%</span>
+                        </div>
+                        <progress value="80" max="100"></progress>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-label">
+                            <span>Java / Swing</span>
+                            <span>60%</span>
+                        </div>
+                        <progress value="60" max="100"></progress>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-label">
+                            <span>NetBeans</span>
+                            <span>60%</span>
+                        </div>
+                        <progress value="60" max="100"></progress>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-label">
+                            <span>MySQL</span>
+                            <span>50%</span>
+                        </div>
+                        <progress value="50" max="100"></progress>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Soft Skills</h3>
+
+                    <p>Communication</p>
+                    <p>Adaptability</p>
+                    <p>Teamwork</p>
+                    <p>Continuous Learning</p>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PROJECTS -->
+        <article id="projects">
+            <h2 class="section-heading">My Projects</h2>
+
+            <p class="intro-text">
+                These are some of the academic projects I have worked
+                on as part of my Information Systems journey.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <img
+                        src="images/IMS-Prototype.png"
+                        alt="Café Michii Information System Prototype"
+                    >
+
+                    <h3>Information System Development Plan for Café Michii</h3>
+
+                    <p>
+                        A proposed web-based Point of Sale (POS) and
+                        Inventory Management System designed to improve
+                        the daily business operations of Café Michii.
+                    </p>
+
+                    <h4>Project Features</h4>
+                    <ul>
+                        <li>Customer transaction management</li>
+                        <li>Inventory monitoring</li>
+                        <li>Sales record management</li>
+                    </ul>
+
+                    <h4>My Learning Experience</h4>
+                    <p>
+                        Developed an understanding of system analysis,
+                        database design, and business process planning.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <img
+                        src="images/Booking-Management.png"
+                        alt="Casa La Perla Davao Booking Management System"
+                    >
+
+                    <h3>Booking Management System for Casa La Perla Davao</h3>
+
+                    <p>
+                        A proposed booking management system designed
+                        to organize accommodation reservations and
+                        related business records.
+                    </p>
+
+                    <h4>Project Features</h4>
+                    <ul>
+                        <li>Reservation management</li>
+                        <li>Accommodation information</li>
+                        <li>Payment record management</li>
+                        <li>Booking information organization</li>
+                    </ul>
+
+                    <h4>My Learning Experience</h4>
+                    <p>
+                        Gained knowledge in identifying business needs,
+                        planning system features, and organizing
+                        information for a booking process.
+                    </p>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- CERTIFICATE -->
+        <article id="certificate">
+            <h2 class="section-heading">Certificates & Achievements</h2>
+
+            <div class="certificate-container">
+
+                <img
+                    src="images/Certificate.jpeg"
+                    alt="Best Original Story Award Certificate"
+                    class="certificate-image"
+                >
+
+                <h3>Best Original Story Award</h3>
+
+                <p>
+                    Awarded for the original story
+                    <strong>“Gunit”</strong> during the
+                    Multimedia Festival 2025.
+                </p>
+
+                <p>
+                    This recognition represents my creativity,
+                    storytelling, and participation in an academic
+                    multimedia activity.
+                </p>
+
+            </div>
+        </article>
+
+        <!-- CONTACT -->
+        <article id="contact">
+            <h2 class="section-heading">Contact Me</h2>
+
+            <p class="intro-text">
+                Thank you for visiting my portfolio!
+                Feel free to connect with me through the
+                following platforms.
+            </p>
+
+            <div class="contact-card">
+
+                <p>
+                    <strong>Email:</strong><br>
+                    <a href="mailto:tabataveiyah@gmail.com">
+                        tabataveiyah@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Facebook:</strong><br>
+                    <a href="https://www.facebook.com/veiyah/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit my Facebook
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Threads:</strong><br>
+                    <a href="https://www.threads.com/@itsveiyahlyn"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit my Threads
+                    </a>
+                </p>
+
+            </div>
+        </article>
+
+    </main>
+
+</div>
+
+<!-- SECTION NAVIGATION SCRIPT -->
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const navLinks = document.querySelectorAll('#nav a[href^="#"]');
-    const sections = document.querySelectorAll('#main > article');
+    const navLinks = document.querySelectorAll(
+        '#nav a[href^="#"]'
+    );
+
+    const sections = document.querySelectorAll(
+        '#main > article'
+    );
 
     function showSection(sectionId) {
-        const selectedSection = document.getElementById(sectionId);
 
-        if (!selectedSection || !selectedSection.closest('#main')) {
+        const selectedSection =
+            document.getElementById(sectionId);
+
+        if (
+            !selectedSection ||
+            !selectedSection.closest('#main')
+        ) {
             return;
         }
 
@@ -344,28 +703,50 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         });
 
-        window.scrollTo(0, 0);
+        window.scrollTo({
+            top: 0,
+            behavior: 'instant'
+        });
     }
 
     navLinks.forEach(link => {
-        link.addEventListener('click', function(event) {
-            const sectionId = this.getAttribute('href').substring(1);
 
-            if (document.getElementById(sectionId)) {
-                event.preventDefault();
-                showSection(sectionId);
-                history.replaceState(null, '', '#' + sectionId);
-            }
+        link.addEventListener('click', function(event) {
+
+            event.preventDefault();
+
+            const sectionId =
+                this.getAttribute('href').substring(1);
+
+            showSection(sectionId);
+
+            history.replaceState(
+                null,
+                '',
+                '#' + sectionId
+            );
+
         });
+
     });
 
-    const startingSection = window.location.hash.substring(1)
-        || navLinks[0]?.getAttribute('href').substring(1);
+    const requestedSection =
+        window.location.hash.substring(1);
 
-    if (startingSection) {
-        showSection(startingSection);
+    const firstSection =
+        navLinks[0].getAttribute('href').substring(1);
+
+    if (
+        requestedSection &&
+        document.getElementById(requestedSection)
+    ) {
+        showSection(requestedSection);
+    } else {
+        showSection(firstSection);
     }
 
 });
 </script>
-<body class="is-preload">
+
+</body>
+</html>

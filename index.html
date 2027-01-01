@@ -8,7 +8,15 @@
 
     <link rel="stylesheet" href="assets/css/main.css">
     <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+/* ===== SHOW ONLY ONE SECTION AT A TIME ===== */
 
+#main > article {
+    display: none;
+}
+
+#main > article.active-section {
+    display: block;
+}
     <style>
         :root {
             --navy: #142b45;
@@ -310,4 +318,54 @@ progress {
 }
     </style>
 </head>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navLinks = document.querySelectorAll('#nav a[href^="#"]');
+    const sections = document.querySelectorAll('#main > article');
+
+    function showSection(sectionId) {
+        const selectedSection = document.getElementById(sectionId);
+
+        if (!selectedSection || !selectedSection.closest('#main')) {
+            return;
+        }
+
+        sections.forEach(section => {
+            section.classList.remove('active-section');
+        });
+
+        selectedSection.classList.add('active-section');
+
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                'active',
+                link.getAttribute('href') === '#' + sectionId
+            );
+        });
+
+        window.scrollTo(0, 0);
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(event) {
+            const sectionId = this.getAttribute('href').substring(1);
+
+            if (document.getElementById(sectionId)) {
+                event.preventDefault();
+                showSection(sectionId);
+                history.replaceState(null, '', '#' + sectionId);
+            }
+        });
+    });
+
+    const startingSection = window.location.hash.substring(1)
+        || navLinks[0]?.getAttribute('href').substring(1);
+
+    if (startingSection) {
+        showSection(startingSection);
+    }
+
+});
+</script>
 <body class="is-preload">
